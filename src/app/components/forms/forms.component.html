@@ -1,0 +1,15 @@
+<div>
+    <nav class="my-3">
+        <a routerLink="template" routerLinkActive="active">Template Driven Forms</a>
+        |
+        <a routerLink="reactive" routerLinkActive="active">Reactive Forms</a>
+    </nav>
+    <router-outlet />
+    <hr>
+    <p>Forms Component (Data has been passed upon from Reactive Forms Component)</p>
+    <hr>
+    @if (profileForm) {
+        <p>Name: {{ profileForm.name}}</p>
+        <p>Email: {{ profileForm.email}}</p>
+    }
+</div>

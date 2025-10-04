@@ -1,0 +1,37 @@
+<!-- <div class="user-list">
+    @for (user of apiUsers; track user.id) {
+    <div>
+        {{user.id}}
+        {{user.firstName}}
+        {{user.lastName}}
+        {{user.email}}
+    </div>
+    }
+</div> -->
+<div>
+    @if (loading) {
+        Loading....
+    } @else {
+    <input type="text" placeholder="Search" (input)="debouncedSearch($event)" class="form-control mb-3" />
+    
+    <table class="table">
+        <thead>
+            <th scope="col">ID</th>
+            <th scope="col">FirstName</th>
+            <th scope="col">LastName</th>
+            <th scope="col">Email</th>
+        </thead>
+        <tbody>
+            @for (user of apiUsers; track user.id) {
+            <tr scope="row">
+                <td>{{user.id}}</td>
+                <td [innerHTML]="user.firstName | highlight:searchInput"></td>
+                <td [innerHTML]="user.lastName | highlight:searchInput">{{user.lastName}}</td>
+                <td [innerHTML]="user.email | highlight:searchInput">{{user.email}}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    }
+
+</div>

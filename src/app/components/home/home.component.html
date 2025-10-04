@@ -1,0 +1,15 @@
+<div class="home-container p-3 mb-3">
+  <h3>Home Component</h3>
+      @defer {
+        <app-test [strs]="parentStrs" [testData]="homeData" (newStrs)="newStrs($event)"></app-test>
+        <div>{{parentStrs.join(', ')}}</div>
+        <button (click)="filterStrs()">Filter</button>
+      } 
+      @loading (minimum 300ms){
+        <p>Loading content...</p>
+      } 
+      @placeholder {
+        <p>Placeholder content</p>
+      }
+      <button class="ms-2" (click)="updateData()">Updata Data</button>
+</div>

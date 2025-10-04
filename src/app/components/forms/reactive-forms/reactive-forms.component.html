@@ -1,0 +1,23 @@
+<div>
+    <h3>Reactive Forms</h3>
+    <form [formGroup]="profileForm" (ngSubmit)="handleSubmit()">
+        <!-- Name -->
+        <label for="name" class="form-label me-2">Name
+            <input type="text" formControlName="name" class="form-control" [ngClass]="{'is-invalid': name?.invalid && (name?.dirty || name?.touched)}"/>
+        </label>
+        <div *ngIf="name?.invalid && (name?.dirty || name?.touched)" class="text-danger">
+            <small *ngIf="name?.errors?.['required']">Name is required</small>
+        </div>
+        <!-- Email -->
+        <label for="email" class="form-label me-2">Email
+            <input type="email" formControlName="email" class="form-control" [ngClass]="{'is-invalid': email?.invalid && (email?.dirty || email?.touched)}"/>
+        </label>
+        <div *ngIf="email?.invalid && (email?.dirty || email?.touched)" class="text-danger">
+            <small *ngIf="email?.errors?.['required']">Email is required</small>
+            <small *ngIf="email?.errors?.['email']">Email must be a valid email address</small>
+        </div>
+
+        <button class="btn btn-primary me-2" type="submit">Submit</button>
+        <button class="btn btn-primary" type="button" (click)="updateProfile()">Update</button>
+    </form>
+</div>
